@@ -1,4 +1,3 @@
-
 export const WHATSAPP_NUMBER = '5522988327766';
 export const WHATSAPP_DISPLAY = '+55 22 98832-7766';
 export const WHATSAPP_BASE = 'https://wa.me/5522988327766';
