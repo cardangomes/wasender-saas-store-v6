@@ -1,6 +1,6 @@
+
 import { WaLogo } from '@/components/ui';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
-import { waLink } from '@/lib/utils';
 import { BUSINESS } from '@/data/site';
 
 const cols = [
@@ -38,13 +38,14 @@ export function Footer() {
     <footer className="border-t border-white/10 bg-navy-950 text-white">
       <div className="container-x py-14">
         <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          {/* Brand */}
           <div>
             <div className="flex items-center gap-2.5">
               <WaLogo className="h-10 w-10" />
               <div className="leading-none">
                 <div className="text-lg font-extrabold">WaSender</div>
-                <div className="text-[10px] font-semibold uppercase tracking-widest text-wa-300">Brasil</div>
+                <div className="text-[10px] font-semibold uppercase tracking-widest text-wa-300">
+                  Brasil
+                </div>
               </div>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-navy-300">
@@ -52,16 +53,21 @@ export function Footer() {
               respostas automáticas para Windows e Android.
             </p>
             <div className="mt-5">
-              <WhatsAppButton size="sm" variant="light" message={`Olá ${BUSINESS.name}! Quero mais informações.`}>
+              <WhatsAppButton
+                size="sm"
+                variant="light"
+                message={`Olá ${BUSINESS.name}! Quero mais informações.`}
+              >
                 {BUSINESS.whatsappDisplay}
               </WhatsAppButton>
             </div>
           </div>
 
-          {/* Link columns */}
           {cols.map((col) => (
             <div key={col.title}>
-              <h4 className="text-sm font-bold uppercase tracking-wider text-white">{col.title}</h4>
+              <h4 className="text-sm font-bold uppercase tracking-wider text-white">
+                {col.title}
+              </h4>
               <ul className="mt-4 space-y-2.5">
                 {col.links.map((l) => (
                   <li key={l.label}>
@@ -78,14 +84,12 @@ export function Footer() {
           ))}
         </div>
 
-        {/* Business info */}
         <div className="mt-12 grid gap-4 border-t border-white/10 pt-8 sm:grid-cols-3">
-          <Info label="Razão social" value={BUSINESS.name} />
+          <Info label="Razão social" value={BUSINESS.legalName} />
           <Info label="CNPJ" value={BUSINESS.cnpj} />
           <Info label="Contato" value={BUSINESS.whatsappDisplay} />
         </div>
 
-        {/* Bottom bar */}
         <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-navy-400 sm:flex-row">
           <p>
             {new Date().getFullYear()} {BUSINESS.name} — CNPJ {BUSINESS.cnpj}. Todos os direitos reservados.
@@ -103,7 +107,9 @@ export function Footer() {
 function Info({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <div className="text-[10px] font-semibold uppercase tracking-wider text-navy-500">{label}</div>
+      <div className="text-[10px] font-semibold uppercase tracking-wider text-navy-500">
+        {label}
+      </div>
       <div className="mt-0.5 text-sm font-medium text-white">{value}</div>
     </div>
   );
