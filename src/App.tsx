@@ -1,8 +1,7 @@
 import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/Hero';
-import { Products } from '@/components/Products';
+import { Products, MobileAppSection } from '@/components/Products';
 import { Comparison } from '@/components/Comparison';
-import { Android } from '@/components/Android';
 import { Gallery } from '@/components/Gallery';
 import { Features } from '@/components/Features';
 import { ChatbotSection } from '@/components/ChatbotSection';
@@ -27,8 +26,8 @@ export default function App() {
         <Hero />
         <Products />
         <Comparison />
-        <Android />
         <Gallery />
+        <MobileAppSection />
         <Features />
         <ChatbotSection />
         <Pricing />

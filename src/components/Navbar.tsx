@@ -8,7 +8,7 @@ import { BUSINESS } from '@/data/site';
 const links = [
   { href: '#produtos', label: 'Produtos' },
   { href: '#comparativo', label: 'Comparativo' },
-  { href: '#android', label: 'Android' },
+  { href: '#app-mobile', label: 'App Mobile' },
   { href: '#galeria', label: 'Galeria' },
   { href: '#planos', label: 'Licenças' },
   { href: '#faq', label: 'FAQ' },

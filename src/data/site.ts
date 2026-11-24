@@ -93,34 +93,36 @@ export interface Product {
 
 export const PRODUCTS: Product[] = [
   {
-    id: 'wasender-windows',
-    name: 'WaSender Windows',
+    id: 'wasender-6',
+    name: 'WaSender 6.0',
     platform: 'Windows',
-    tagline: 'Interface estilo WhatsApp Web',
+    tagline: 'Interface moderna e automação avançada',
     description:
-      'Sistema completo com caixa de entrada estilo WhatsApp Web, abas de campanhas, chatbot e ferramentas — tudo em um painel renovado.',
-    badge: 'Interface redesignada',
+      'Sistema com interface moderna estilo WhatsApp Web, caixa de entrada em tempo real, abas de campanhas, chatbot e ferramentas de automação — tudo em um painel renovado.',
+    badge: 'Versão 6.0',
     features: [
       'Caixa de entrada estilo WhatsApp Web com conversas em tempo real',
       'Abas de Campanhas, Chatbot e Ferramentas',
+      'Automação de respostas e fluxos de chatbot',
       'Múltiplas conexões no mesmo painel',
       'Gestão de contatos e etiquetas',
     ],
     accent: 'wa',
   },
   {
-    id: 'wasenderbrasil-windows',
-    name: 'WaSenderBrasil Windows',
+    id: 'wasenderbrasil',
+    name: 'WaSenderBrasil',
     platform: 'Windows',
-    tagline: 'Interface clássica em cards',
+    tagline: 'Interface própria e ferramentas completas',
     description:
-      'Versão clássica com ferramentas organizadas em cards, múltiplas conexões, campanhas e Kanban para gestão visual do atendimento.',
-    badge: 'Interface clássica',
+      'Sistema com interface própria e conjunto de ferramentas organizadas em cards, múltiplas conexões, campanhas e Kanban para gestão visual do atendimento.',
+    badge: 'Interface própria',
     features: [
       'Ferramentas organizadas em cards',
       'Múltiplas conexões simultâneas',
       'Campanhas e disparos programados',
       'Kanban de atendimento e negócios',
+      'Gestão visual de leads e clientes',
     ],
     accent: 'navy',
   },
@@ -160,12 +162,12 @@ export const PRODUCTS: Product[] = [
 
 export const FAQS: { q: string; a: string }[] = [
   {
-    q: 'Os dois sistemas Windows são a mesma coisa?',
-    a: 'Não. WaSender Windows e WaSenderBrasil Windows são interfaces diferentes — uma estilo WhatsApp Web e outra em cards clássicos. A licença é específica do sistema escolhido na compra.',
+    q: 'WaSender 6.0 e WaSenderBrasil são a mesma coisa?',
+    a: 'Não. WaSender 6.0 e WaSenderBrasil são sistemas diferentes — o 6.0 tem interface moderna estilo WhatsApp Web com automação, e o WaSenderBrasil tem interface própria com ferramentas em cards e Kanban. A licença é específica do sistema escolhido na compra.',
   },
   {
-    q: 'Todos os produtos estão incluídos em uma licença?',
-    a: 'Não. Cada produto é vendido separadamente com sua própria licença. Na contratação você escolhe qual sistema Windows e/ou app Android deseja utilizar, e a licença vale apenas para esse produto.',
+    q: 'Os dois produtos Windows estão incluídos em uma licença?',
+    a: 'Não. WaSender 6.0 e WaSenderBrasil são vendidos separadamente, cada um com sua própria licença. Na contratação você escolhe qual sistema deseja utilizar, e a licença vale apenas para esse produto.',
   },
   {
     q: 'Como funciona o teste grátis de 2 dias?',
@@ -173,15 +175,15 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Qual a diferença entre a licença de 30 e a de 365 dias?',
-    a: 'A licença de 30 dias custa R$ 77,00. A licença de 365 dias custa R$ 297,00 — equivalente a R$ 24,75 por mês, com pagamento único e validade de um ano. São períodos de validade da licença, sem cobrança recorrente ou renovação automática.',
+    a: 'A licença de 30 dias custa R$ 77,00 (menos de R$ 2,57 por dia). A licença de 365 dias custa R$ 297,00 (menos de R$ 0,82 por dia) — equivalente a R$ 24,75 por mês, com pagamento único e validade de um ano. Ambas se aplicam igualmente ao WaSender 6.0 e ao WaSenderBrasil. São períodos de validade, sem cobrança recorrente ou renovação automática.',
   },
   {
     q: 'A licença renova automaticamente?',
     a: 'Não. As licenças têm prazo de validade fixo (30 ou 365 dias) e não há renovação ou cobrança automática. Ao expirar, você decide se quer renovar pelo WhatsApp.',
   },
   {
-    q: 'Os apps Android funcionam em iPhone?',
-    a: 'Não. Os aplicativos WaSender Responder e WaSender em Massa são exclusivos para Android. Os sistemas Windows funcionam em computadores com Windows.',
+    q: 'E o aplicativo mobile, quanto custa?',
+    a: 'O aplicativo WaSender para Android é apresentado separadamente, com valor sob consulta. Não inventamos preço nem disponibilidade — consulte pelo WhatsApp para saber as condições atuais.',
   },
   {
     q: 'Como faço para comprar ou tirar dúvidas?',

@@ -7,10 +7,10 @@ const cols = [
   {
     title: 'Produtos',
     links: [
-      { label: 'WaSender Windows', href: '#produtos' },
-      { label: 'WaSenderBrasil Windows', href: '#comparativo' },
-      { label: 'WaSender Responder Android', href: '#android' },
-      { label: 'WaSender em Massa Android', href: '#android' },
+      { label: 'WaSender 6.0', href: '#produtos' },
+      { label: 'WaSenderBrasil', href: '#produtos' },
+      { label: 'Comparativo', href: '#comparativo' },
+      { label: 'App Mobile', href: '#app-mobile' },
     ],
   },
   {

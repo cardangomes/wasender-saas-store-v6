@@ -4,8 +4,6 @@ import {
   GalleryCard,
   MockupWindowsModern,
   MockupWindowsClassic,
-  MockupResponderAndroid,
-  MockupMassaAndroid,
 } from '@/components/Mockups';
 
 export function Gallery() {
@@ -15,31 +13,25 @@ export function Gallery() {
       <div className="container-x">
         <SectionHeader
           eyebrow="Galeria de telas"
-          title="Veja como cada sistema funciona"
-          description="Demonstrações ilustrativas das interfaces WaSender — não são screenshots oficiais nem integrações ao vivo."
+          title="Veja a interface de cada sistema"
+          description="Demonstrações ilustrativas das interfaces de WaSender 6.0 e WaSenderBrasil — não são screenshots oficiais nem integrações ao vivo."
         />
 
         <div
           ref={ref}
-          className={`reveal ${visible ? 'is-visible' : ''} mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-2 lg:gap-8`}
+          className={`reveal ${visible ? 'is-visible' : ''} mt-12 grid gap-6 lg:grid-cols-2 lg:gap-8`}
         >
-          <GalleryCard platform="Windows" label="Caixa de entrada estilo WhatsApp Web com abas">
+          <GalleryCard platform="Windows" label="WaSender 6.0 — caixa de entrada estilo WhatsApp Web com abas">
             <MockupWindowsModern />
           </GalleryCard>
-          <GalleryCard platform="Windows" label="Ferramentas em cards e Kanban de atendimento">
+          <GalleryCard platform="Windows" label="WaSenderBrasil — ferramentas em cards e Kanban de atendimento">
             <MockupWindowsClassic />
-          </GalleryCard>
-          <GalleryCard platform="Android" label="Respostas automáticas com regras por palavra-chave">
-            <MockupResponderAndroid />
-          </GalleryCard>
-          <GalleryCard platform="Android" label="Campanhas em massa com mídia e agendamento">
-            <MockupMassaAndroid />
           </GalleryCard>
         </div>
 
         <p className="mt-8 text-center text-xs text-navy-400">
           As telas acima são representações ilustrativas criadas para esta página. Não são capturas de tela
-          oficiais do produto.
+          oficiais dos produtos.
         </p>
       </div>
     </section>

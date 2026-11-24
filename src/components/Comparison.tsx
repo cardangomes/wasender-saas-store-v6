@@ -34,9 +34,9 @@ export function Comparison() {
     <section id="comparativo" className="bg-navy-50/50 py-20 lg:py-28">
       <div className="container-x">
         <SectionHeader
-          eyebrow="Comparativo Windows"
-          title="Duas interfaces Windows, escolha a sua"
-          description="WaSender Windows e WaSenderBrasil Windows são sistemas diferentes. Compare para decidir qual se encaixa no seu fluxo de trabalho."
+          eyebrow="Comparativo"
+          title="WaSender 6.0 ou WaSenderBrasil?"
+          description="São dois softwares independentes do mesmo fornecedor, com interfaces e ferramentas próprias. Compare para decidir qual se encaixa no seu fluxo de trabalho."
         />
 
         <div ref={ref} className={`reveal ${visible ? 'is-visible' : ''} mt-12 grid gap-6 lg:grid-cols-[1fr_1.2fr] lg:gap-10`}>
@@ -44,13 +44,13 @@ export function Comparison() {
           <div className="grid gap-6 min-w-0">
             <div className="min-w-0">
               <div className="mb-2 flex items-center gap-2 text-sm font-bold text-navy-900">
-                <Monitor className="h-4 w-4 flex-shrink-0 text-wa-600" /> WaSender Windows
+                <Monitor className="h-4 w-4 flex-shrink-0 text-wa-600" /> WaSender 6.0
               </div>
               <MockupWindowsModern />
             </div>
             <div className="min-w-0">
               <div className="mb-2 flex items-center gap-2 text-sm font-bold text-navy-900">
-                <Monitor className="h-4 w-4 flex-shrink-0 text-navy-700" /> WaSenderBrasil Windows
+                <Monitor className="h-4 w-4 flex-shrink-0 text-navy-700" /> WaSenderBrasil
               </div>
               <MockupWindowsClassic />
             </div>
@@ -61,7 +61,7 @@ export function Comparison() {
             <div className="w-full min-w-[440px] overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-navy-900/10">
             <div className="grid grid-cols-[1.3fr_1fr_1fr] border-b border-navy-900/10 bg-navy-50/60 text-xs font-bold uppercase tracking-wider text-navy-500">
               <div className="px-4 py-3">Recurso</div>
-              <div className="px-4 py-3 text-center text-wa-700">WaSender</div>
+              <div className="px-4 py-3 text-center text-wa-700">WaSender 6.0</div>
               <div className="px-4 py-3 text-center text-navy-700">WaSenderBrasil</div>
             </div>
             {rows.map((r, i) => (
@@ -81,7 +81,7 @@ export function Comparison() {
               </div>
             ))}
             <div className="border-t border-navy-900/10 bg-navy-50/40 p-4 text-center text-xs text-navy-500">
-              Cada licença é específica do sistema escolhido na compra.
+              Cada licença é específica do produto escolhido na compra. Os mesmos planos se aplicam a WaSender 6.0 e WaSenderBrasil.
             </div>
             </div>
           </div>

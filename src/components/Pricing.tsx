@@ -14,7 +14,7 @@ export function Pricing() {
         <SectionHeader
           eyebrow="Licenças e valores"
           title="Preços transparentes, sem pegadinhas"
-          description="Valores próprios da WaSender Brasil. São licenças por validade — sem cobrança recorrente, sem renovação automática. Teste grátis por 2 dias, sem cartão de crédito e sem pagamento Pix."
+          description="Os mesmos planos se aplicam a WaSender 6.0 e WaSenderBrasil. São licenças por validade — sem cobrança recorrente, sem renovação automática. Teste grátis por 2 dias, sem cartão de crédito e sem pagamento Pix."
         />
 
         <div ref={ref} className={`reveal ${visible ? 'is-visible' : ''} mx-auto mt-14 grid max-w-5xl gap-6 md:grid-cols-3 md:gap-6 lg:gap-8`}>
@@ -24,7 +24,7 @@ export function Pricing() {
         </div>
 
         <p className="mt-8 text-center text-sm text-navy-500">
-          2 dias de teste grátis nas licenças de 30 e 365 dias. Sem cobrança automática e sem ativação automática.
+          2 dias de teste grátis nas licenças de 30 e 365 dias — válidos para WaSender 6.0 ou WaSenderBrasil. Sem cobrança automática e sem ativação automática.
         </p>
       </div>
     </section>
