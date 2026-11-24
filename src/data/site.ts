@@ -1,12 +1,14 @@
+
 export const WHATSAPP_NUMBER = '5522988327766';
 export const WHATSAPP_DISPLAY = '+55 22 98832-7766';
 export const WHATSAPP_BASE = 'https://wa.me/5522988327766';
 
 export const BUSINESS = {
-  name: 'WaSender Brasil',
+  name: 'PRIMEePAY',
+  legalName: 'Cardan Gomes Negócios Digitais',
   cnpj: '46.209.585/0001-55',
-  email: 'contato@wasenderbrasil.net',
-  site: 'wasenderbrasil.net',
+  email: 'contato@primeepay.com.br',
+  site: 'www.primeepay.com.br',
   whatsappDisplay: WHATSAPP_DISPLAY,
 };
 
@@ -35,14 +37,14 @@ export const PLANS: Plan[] = [
     name: 'Licença mensal',
     price: 77,
     validityLabel: '30 dias de utilização',
-    dailyInvestment: 'menos de R$ 2,57 por dia',
+    dailyInvestment: 'aproximadamente R$ 2,57 por dia',
     note: 'Valor total da licença: R$ 77,00 por 30 dias.',
     highlight: false,
     features: [
       'Uso do sistema por 30 dias',
       'Disparos em massa e campanhas programadas',
       'Chatbot e respostas automáticas',
-      'Suporte por WhatsApp',
+      'Suporte direto por WhatsApp com a equipe PRIMEePAY',
       'Teste grátis por 2 dias — sem cartão ou Pix',
     ],
   },
@@ -53,15 +55,14 @@ export const PLANS: Plan[] = [
     validityLabel: '365 dias de utilização',
     dailyInvestment: 'aproximadamente R$ 0,81 por dia',
     monthlyEquivalent: 'R$ 24,75/mês',
-    savingsNote: 'Economia de R$ 196 em relação a 12 licenças mensais',
     note: 'Valor total da licença: R$ 297,00 por 365 dias.',
     highlight: true,
     features: [
       'Uso do sistema por 365 dias',
-      'Economia equivalente a R$ 24,75 por mês',
+      'Equivalente a R$ 24,75 por mês',
       'Pagamento único, sem renovação automática',
       '2 dias de teste grátis antes de pagar',
-      'Suporte prioritário por WhatsApp',
+      'Suporte direto por WhatsApp com a equipe PRIMEePAY',
     ],
   },
 ];
@@ -140,11 +141,11 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Como funciona o teste grátis de 2 dias?',
-    a: 'Você solicita o teste pelo WhatsApp e liberamos 2 dias de uso da licença escolhida. Não pedimos cartão de crédito nem pagamento Pix para iniciar o teste.',
+    a: 'Você solicita o teste pelo WhatsApp e a equipe PRIMEePAY libera manualmente 2 dias de uso da licença escolhida. Não pedimos cartão de crédito nem pagamento Pix para iniciar o teste.',
   },
   {
     q: 'Qual a diferença entre a licença mensal e a anual?',
-    a: 'A licença mensal custa R$ 77,00 (30 dias, menos de R$ 2,57 por dia). A licença anual custa R$ 297,00 (365 dias, aproximadamente R$ 0,81 por dia) — equivalente a R$ 24,75 por mês, com pagamento único e validade de um ano. Ambas se aplicam igualmente ao WaSender 6.0 e ao WaSenderBrasil. São períodos de validade, sem cobrança recorrente ou renovação automática.',
+    a: 'A licença mensal custa R$ 77,00 por 30 dias, aproximadamente R$ 2,57 por dia. A licença anual custa R$ 297,00 por 365 dias, aproximadamente R$ 0,81 por dia. Ambas se aplicam igualmente ao WaSender 6.0 e ao WaSenderBrasil. São períodos de validade fixa, sem cobrança recorrente ou renovação automática.',
   },
   {
     q: 'A licença renova automaticamente?',
@@ -152,10 +153,10 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'E o aplicativo mobile, quanto custa?',
-    a: 'O aplicativo WaSender para Android é apresentado separadamente, com valor sob consulta. Não inventamos preço nem disponibilidade — consulte pelo WhatsApp para saber as condições atuais.',
+    a: 'O aplicativo WaSender para Android é apresentado separadamente, com valor sob consulta. Consulte a equipe PRIMEePAY pelo WhatsApp para saber as condições atuais.',
   },
   {
     q: 'Como faço para comprar ou tirar dúvidas?',
-    a: 'Todo o atendimento, compra e suporte são feitos pelo WhatsApp. Clique em qualquer botão de contato para iniciar a conversa com nossa equipe.',
+    a: 'Todo o atendimento, compra e suporte são feitos diretamente pela equipe PRIMEePAY no WhatsApp.',
   },
 ];
