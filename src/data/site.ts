@@ -10,18 +10,20 @@ export const BUSINESS = {
   whatsappDisplay: WHATSAPP_DISPLAY,
 };
 
-export type LicenseId = '30dias' | '365dias';
+export type LicenseId = '30dias' | '365dias' | 'mobile';
 
 export interface License {
   id: LicenseId;
   name: string;
-  price: number;
+  price: number | null;
   validityLabel: string;
   periodSuffix: string;
+  dailyInvestment?: string;
   monthlyEquivalent?: string;
   note?: string;
   highlight: boolean;
   features: string[];
+  consultLabel?: string;
 }
 
 export const LICENSES: License[] = [
@@ -29,8 +31,10 @@ export const LICENSES: License[] = [
     id: '30dias',
     name: 'Licença de 30 dias',
     price: 77,
-    validityLabel: 'Validade: 30 dias',
+    validityLabel: 'Validade: 30 dias · pagamento único',
     periodSuffix: '/30 dias',
+    dailyInvestment: 'menos de R$ 2,57 por dia',
+    note: 'Valor total da licença: R$ 77,00 por 30 dias.',
     highlight: false,
     features: [
       'Uso do sistema WaSender adquirido por 30 dias',
@@ -44,10 +48,11 @@ export const LICENSES: License[] = [
     id: '365dias',
     name: 'Licença de 365 dias',
     price: 297,
-    validityLabel: 'Validade: 365 dias',
+    validityLabel: 'Validade: 365 dias · pagamento único',
     periodSuffix: '/365 dias',
+    dailyInvestment: 'menos de R$ 0,82 por dia',
     monthlyEquivalent: 'R$ 24,75/mês',
-    note: 'Pagamento único de R$ 297,00 — validade de 365 dias.',
+    note: 'Valor total da licença: R$ 297,00 por 365 dias.',
     highlight: true,
     features: [
       'Uso do sistema WaSender adquirido por 365 dias',
@@ -55,6 +60,22 @@ export const LICENSES: License[] = [
       'Pagamento único, sem renovação automática',
       '2 dias de teste grátis antes de pagar',
       'Suporte prioritário por WhatsApp',
+    ],
+  },
+  {
+    id: 'mobile',
+    name: 'Licença do Aplicativo Mobile',
+    price: null,
+    validityLabel: 'Disponibilidade e condições sob consulta',
+    periodSuffix: '',
+    consultLabel: 'Valor sob consulta',
+    note: 'Consulte disponibilidade e condições do app Android pelo WhatsApp.',
+    highlight: false,
+    features: [
+      'Aplicativo WaSender para Android',
+      'Respostas automáticas e campanhas pelo celular',
+      'Condições comerciais personalizadas',
+      'Atendimento direto com nossa equipe',
     ],
   },
 ];
