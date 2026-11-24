@@ -1,9 +1,10 @@
+
 export const WHATSAPP_NUMBER = '5522988327766';
 export const WHATSAPP_DISPLAY = '+55 22 98832-7766';
 export const WHATSAPP_BASE = 'https://wa.me/5522988327766';
 
 export const BUSINESS = {
-  name: 'PRIMEePAY',
+  name: 'WaSender',
   legalName: 'Cardan Gomes Negócios Digitais',
   cnpj: '46.209.585/0001-55',
   email: 'contato@primeepay.com.br',
@@ -12,7 +13,7 @@ export const BUSINESS = {
 };
 
 /* ------------------------------------------------------------------ */
-/* Product license plans (shared values, scoped per product at render) */
+/* Product license plans                                               */
 /* ------------------------------------------------------------------ */
 
 export type PlanId = 'mensal' | 'anual';
@@ -43,7 +44,7 @@ export const PLANS: Plan[] = [
       'Uso do sistema por 30 dias',
       'Disparos em massa e campanhas programadas',
       'Chatbot e respostas automáticas',
-      'Suporte direto por WhatsApp com a equipe PRIMEePAY',
+      'Suporte direto por WhatsApp com a equipe WaSender',
       'Teste grátis por 2 dias — sem cartão ou Pix',
     ],
   },
@@ -61,7 +62,7 @@ export const PLANS: Plan[] = [
       'Equivalente a R$ 24,75 por mês',
       'Pagamento único, sem renovação automática',
       '2 dias de teste grátis antes de pagar',
-      'Suporte direto por WhatsApp com a equipe PRIMEePAY',
+      'Suporte direto por WhatsApp com a equipe WaSender',
     ],
   },
 ];
@@ -140,7 +141,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Como funciona o teste grátis de 2 dias?',
-    a: 'Você solicita o teste pelo WhatsApp e a equipe PRIMEePAY libera manualmente 2 dias de uso da licença escolhida. Não pedimos cartão de crédito nem pagamento Pix para iniciar o teste.',
+    a: 'Você solicita o teste pelo WhatsApp e a equipe WaSender libera manualmente 2 dias de uso da licença escolhida. Não pedimos cartão de crédito nem pagamento Pix para iniciar o teste.',
   },
   {
     q: 'Qual a diferença entre a licença mensal e a anual?',
@@ -152,10 +153,10 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'E o aplicativo mobile, quanto custa?',
-    a: 'O aplicativo WaSender para Android é apresentado separadamente, com valor sob consulta. Consulte a equipe PRIMEePAY pelo WhatsApp para saber as condições atuais.',
+    a: 'O aplicativo WaSender para Android é apresentado separadamente, com valor sob consulta. Consulte a equipe WaSender pelo WhatsApp para saber as condições atuais.',
   },
   {
     q: 'Como faço para comprar ou tirar dúvidas?',
-    a: 'Todo o atendimento, compra e suporte são feitos diretamente pela equipe PRIMEePAY no WhatsApp.',
+    a: 'Todo o atendimento, compra e suporte são feitos diretamente pela equipe WaSender no WhatsApp.',
   },
 ];
