@@ -1,3 +1,4 @@
+
 import { Sparkles, ShieldCheck, Zap, TrendingUp } from 'lucide-react';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
 import { HeroConversation } from '@/components/HeroConversation';
@@ -33,22 +34,23 @@ export function Hero() {
               className="mt-6 text-balance text-4xl font-extrabold leading-[1.1] text-white sm:text-5xl lg:text-6xl animate-fade-up"
               style={{ animationDelay: '0.08s' }}
             >
-              Seu WhatsApp <span className="text-wa-400">trabalhando</span> com você.
+              Transforme seu WhatsApp em uma{' '}
+              <span className="text-wa-400">máquina de vendas.</span>
             </h1>
 
             <p
               className="mt-4 text-balance text-xl font-semibold text-white sm:text-2xl animate-fade-up"
               style={{ animationDelay: '0.12s' }}
             >
-              Seu atendimento nunca mais será o mesmo.
+              Mais clientes. Mais vendas. Mais resultados.
             </p>
 
             <p
               className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-navy-200 lg:mx-0 animate-fade-up"
               style={{ animationDelay: '0.16s' }}
             >
-              Automatize conversas, organize clientes e transforme seu WhatsApp em uma ferramenta
-              profissional de atendimento e vendas.
+              Automatize conversas, organize seus contatos e crie novas oportunidades de
+              vendas com ferramentas inteligentes para seu WhatsApp.
             </p>
 
             <div
@@ -88,11 +90,11 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Conversation demo (replaces empty video player) */}
+          {/* Conversation demo */}
           <div className="relative">
             <HeroConversation />
 
-            {/* Floating badge — hidden on mobile to avoid overflow */}
+            {/* Floating badge */}
             <div className="absolute -left-4 top-8 hidden rounded-2xl bg-white p-3 shadow-card xl:block animate-float">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-wa-500/15 text-wa-600">
