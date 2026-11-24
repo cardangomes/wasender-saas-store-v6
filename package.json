@@ -1,8 +1,12 @@
+
 {
-  "name": "vite-react-typescript-starter",
+  "name": "wasender-saas-store-v6",
   "private": true,
-  "version": "0.0.0",
+  "version": "6.0.0",
   "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -33,3 +37,4 @@
     "vite": "^7.3.7"
   }
 }
+
