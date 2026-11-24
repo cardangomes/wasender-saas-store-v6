@@ -5,7 +5,6 @@ import { Comparison } from '@/components/Comparison';
 import { Gallery } from '@/components/Gallery';
 import { Features } from '@/components/Features';
 import { ChatbotSection } from '@/components/ChatbotSection';
-import { Pricing } from '@/components/Pricing';
 import { HowItWorks } from '@/components/HowItWorks';
 import { TrialCTA } from '@/components/TrialCTA';
 import { FAQ } from '@/components/FAQ';
@@ -30,7 +29,6 @@ export default function App() {
         <MobileAppSection />
         <Features />
         <ChatbotSection />
-        <Pricing />
         <HowItWorks />
         <TrialCTA />
         <FAQ />

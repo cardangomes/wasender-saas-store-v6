@@ -25,8 +25,8 @@ const cols = [
   {
     title: 'Comprar',
     links: [
-      { label: 'Licenças e valores', href: '#planos' },
-      { label: 'Teste grátis 2 dias', href: '#suporte' },
+      { label: 'WaSender 6.0 — planos', href: '#produtos' },
+      { label: 'WaSenderBrasil — planos', href: '#produtos' },
       { label: 'Como funciona', href: '#como-funciona' },
       { label: 'Perguntas frequentes', href: '#faq' },
     ],

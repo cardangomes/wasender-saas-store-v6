@@ -3,8 +3,14 @@ import { SectionHeader, Badge } from '@/components/ui';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
 import { useReveal } from '@/hooks/useReveal';
 import { waLink } from '@/lib/utils';
-import { PRODUCTS, BUSINESS, type Product } from '@/data/site';
-import { MockupWindowsModern, MockupWindowsClassic, MockupResponderAndroid, MockupMassaAndroid } from '@/components/Mockups';
+import { PRODUCTS, BUSINESS, PLANS, type Product } from '@/data/site';
+import { PlanCard } from '@/components/PlanCard';
+import {
+  MockupWindowsModern,
+  MockupWindowsClassic,
+  MockupResponderAndroid,
+  MockupMassaAndroid,
+} from '@/components/Mockups';
 
 const PRODUCT_MOCKUPS: Record<string, React.ReactNode> = {
   'wasender-6': <MockupWindowsModern />,
@@ -18,26 +24,20 @@ export function Products() {
         <SectionHeader
           eyebrow="Catálogo de produtos"
           title="Dois sistemas Windows, cada um com sua identidade"
-          description="WaSender 6.0 e WaSenderBrasil são softwares independentes do mesmo fornecedor, com interfaces e conjuntos de ferramentas próprios. Cada licença é específica do produto escolhido."
+          description="WaSender 6.0 e WaSenderBrasil são softwares independentes do mesmo fornecedor, com interfaces e conjuntos de ferramentas próprios. Cada produto tem sua própria licença — não há inclusão automática do outro sistema."
         />
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-2 lg:gap-8">
-          {PRODUCTS.map((p, i) => (
-            <ProductCard key={p.id} product={p} index={i} mockup={PRODUCT_MOCKUPS[p.id]} />
+        <div className="mt-16 space-y-20 lg:space-y-28">
+          {PRODUCTS.map((product, i) => (
+            <ProductVitrine key={product.id} product={product} index={i} mockup={PRODUCT_MOCKUPS[product.id]} />
           ))}
-        </div>
-
-        <div className="mt-10 rounded-2xl border border-navy-900/10 bg-navy-50/60 p-5 text-center text-sm text-navy-600">
-          <strong className="font-semibold text-navy-900">Importante:</strong> WaSender 6.0 e WaSenderBrasil
-          são sistemas diferentes e não compartilham licença. A licença é válida apenas para o produto
-          selecionado na compra — não há inclusão automática do outro sistema.
         </div>
       </div>
     </section>
   );
 }
 
-function ProductCard({
+function ProductVitrine({
   product,
   index,
   mockup,
@@ -47,65 +47,101 @@ function ProductCard({
   mockup: React.ReactNode;
 }) {
   const { ref, visible } = useReveal();
-  const accentBg = product.accent === 'wa' ? 'from-wa-500 to-wa-700' : 'from-navy-700 to-navy-900';
+  const isWa = product.accent === 'wa';
+  const accentBg = isWa ? 'from-wa-500 to-wa-700' : 'from-navy-700 to-navy-900';
+  const flip = index % 2 === 1;
 
   return (
-    <article
+    <div
       ref={ref}
-      className={`reveal ${visible ? 'is-visible' : ''} group relative flex flex-col overflow-hidden rounded-3xl bg-white p-6 shadow-soft ring-1 ring-navy-900/5 transition-all duration-500 hover:-translate-y-1 hover:shadow-card sm:p-8`}
-      style={{ transitionDelay: `${index * 80}ms` }}
+      className={`reveal ${visible ? 'is-visible' : ''} relative overflow-hidden rounded-3xl bg-white p-6 shadow-soft ring-1 ring-navy-900/5 sm:p-8 lg:p-10`}
+      style={{ transitionDelay: `${index * 100}ms` }}
     >
-      <div className={`absolute -right-16 -top-16 h-40 w-40 rounded-full bg-gradient-to-br ${accentBg} opacity-[0.07] blur-2xl`} />
+      <div className={`absolute -right-20 -top-20 h-56 w-56 rounded-full bg-gradient-to-br ${accentBg} opacity-[0.06] blur-3xl`} />
 
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div
-            className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${accentBg} text-white shadow-soft`}
-          >
-            <Monitor className="h-6 w-6" />
+      <div className={`grid items-start gap-8 lg:grid-cols-2 lg:gap-12 ${flip ? 'lg:grid-flow-dense' : ''}`}>
+        {/* Visual mockup */}
+        <div className={`min-w-0 ${flip ? 'lg:col-start-2 lg:row-start-1' : ''}`}>
+          <div className="mb-3 flex items-center gap-2.5">
+            <div
+              className={`flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br ${accentBg} text-white shadow-soft`}
+            >
+              <Monitor className="h-5 w-5" />
+            </div>
+            <div className="flex items-center gap-2">
+              <Badge tone={isWa ? 'wa' : 'navy'}>{product.badge}</Badge>
+              <span className="inline-flex flex-shrink-0 items-center gap-1 rounded-full bg-wa-500/10 px-2 py-0.5 text-[10px] font-semibold text-wa-700">
+                <CircleDot className="h-3 w-3" /> Disponível
+              </span>
+            </div>
           </div>
-          <div>
-            <Badge tone={product.accent === 'wa' ? 'wa' : 'navy'}>{product.badge}</Badge>
+          {mockup}
+        </div>
+
+        {/* Commercial content */}
+        <div className={`min-w-0 ${flip ? 'lg:col-start-1 lg:row-start-1' : ''}`}>
+          <h3 className="text-2xl font-bold text-navy-900 sm:text-3xl">{product.name}</h3>
+          <p className="mt-1 text-base font-semibold text-wa-600">{product.tagline}</p>
+          <p className="mt-4 text-sm leading-relaxed text-navy-600">{product.description}</p>
+
+          {/* Benefits */}
+          <div className="mt-5 space-y-2.5">
+            {product.benefits.map((b) => (
+              <div key={b} className="flex items-start gap-2.5 rounded-xl bg-navy-50/70 px-3.5 py-2.5">
+                <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-wa-500/15 text-wa-600">
+                  <Check className="h-3 w-3" strokeWidth={3} />
+                </span>
+                <span className="text-sm font-medium text-navy-800">{b}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* Features list */}
+          <div className="mt-6">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-navy-500">Recursos</h4>
+            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+              {product.features.map((f) => (
+                <li key={f} className="flex items-start gap-2.5 text-sm text-navy-700">
+                  <span className="mt-0.5 flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full bg-wa-500/15 text-wa-600">
+                    <Check className="h-3 w-3" strokeWidth={3} />
+                  </span>
+                  {f}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* License plans */}
+          <div className="mt-7">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-navy-500">
+              Planos para {product.name}
+            </h4>
+            <div className="mt-3 grid gap-4 sm:grid-cols-2">
+              {PLANS.map((plan, pi) => (
+                <PlanCard key={plan.id} plan={plan} productName={product.name} accent={product.accent} index={pi} />
+              ))}
+            </div>
+          </div>
+
+          {/* Info note */}
+          <p className="mt-5 rounded-lg bg-navy-50/70 px-3.5 py-2.5 text-xs font-medium text-navy-600">
+            A licença é específica de {product.name} — não inclui o outro sistema. O app Android é vendido separadamente.
+          </p>
+
+          {/* Contact button */}
+          <div className="mt-5">
+            <WhatsAppButton
+              size="md"
+              variant="ghost"
+              className="w-full sm:w-auto"
+              message={`Olá ${BUSINESS.name}! Tenho interesse no produto ${product.name}. Pode me enviar mais informações?`}
+            >
+              Quero saber mais sobre o {product.name}
+            </WhatsAppButton>
           </div>
         </div>
-        <span className="inline-flex flex-shrink-0 items-center gap-1 rounded-full bg-wa-500/10 px-2 py-0.5 text-[10px] font-semibold text-wa-700">
-          <CircleDot className="h-3 w-3" /> Disponível
-        </span>
       </div>
-
-      <h3 className="mt-5 text-xl font-bold text-navy-900 sm:text-2xl">{product.name}</h3>
-      <p className="mt-1 text-sm font-semibold text-wa-600">{product.tagline}</p>
-      <p className="mt-3 text-sm leading-relaxed text-navy-600">{product.description}</p>
-
-      {/* Visual mockup — faithful to each software's interface */}
-      <div className="mt-5 min-w-0">{mockup}</div>
-
-      <ul className="mt-5 space-y-2.5">
-        {product.features.map((f) => (
-          <li key={f} className="flex items-start gap-2.5 text-sm text-navy-700">
-            <span className="mt-0.5 flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full bg-wa-500/15 text-wa-600">
-              <Check className="h-3 w-3" strokeWidth={3} />
-            </span>
-            {f}
-          </li>
-        ))}
-      </ul>
-
-      <p className="mt-4 rounded-lg bg-navy-50/70 px-3 py-2 text-xs font-medium text-navy-600">
-        Licença vendida separadamente — valide para este produto nas modalidades de 30 ou 365 dias.
-      </p>
-
-      <div className="mt-6">
-        <WhatsAppButton
-          size="sm"
-          variant="ghost"
-          className="w-full"
-          message={`Olá ${BUSINESS.name}! Tenho interesse no produto ${product.name}. Pode me enviar mais informações?`}
-        >
-          Quero saber mais
-        </WhatsAppButton>
-      </div>
-    </article>
+    </div>
   );
 }
 

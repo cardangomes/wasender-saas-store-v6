@@ -10,7 +10,6 @@ const links = [
   { href: '#comparativo', label: 'Comparativo' },
   { href: '#app-mobile', label: 'App Mobile' },
   { href: '#galeria', label: 'Galeria' },
-  { href: '#planos', label: 'Licenças' },
   { href: '#faq', label: 'FAQ' },
 ];
 
