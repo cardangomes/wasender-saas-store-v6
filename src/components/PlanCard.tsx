@@ -1,7 +1,6 @@
-import { Check, Star, Sparkles } from 'lucide-react';
+import { Check, Sparkles } from 'lucide-react';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
 import { useReveal } from '@/hooks/useReveal';
-import { formatBRL } from '@/lib/utils';
 import { BUSINESS, type Plan } from '@/data/site';
 
 export function PlanCard({
@@ -39,41 +38,26 @@ export function PlanCard({
         {plan.name}
       </div>
 
-      {/* Daily investment — principal commercial argument */}
-      <div className={`mt-3 rounded-xl px-3 py-2.5 ${highlighted ? 'bg-white/10 ring-1 ring-white/15' : 'bg-wa-500/10'}`}>
-        <div className={`text-[10px] font-semibold uppercase tracking-wider ${highlighted ? 'text-wa-200' : 'text-wa-700'}`}>
-          Investimento diário
+      {/* Daily investment — the ONLY price shown in commercial cards */}
+      <div className="mt-4">
+        <div className={`text-[11px] font-semibold uppercase tracking-wider ${highlighted ? 'text-wa-200' : 'text-wa-700'}`}>
+          Seu investimento por dia
         </div>
-        <div className={`mt-0.5 text-base font-extrabold ${highlighted ? 'text-white' : 'text-navy-900'}`}>
+        <div className={`mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl ${highlighted ? 'text-white' : 'text-navy-900'}`}>
           {plan.dailyInvestment}
         </div>
-      </div>
-
-      {/* Total price */}
-      <div className="mt-3">
-        <div className="flex items-baseline gap-1">
-          <span className="text-3xl font-extrabold tracking-tight sm:text-4xl">{formatBRL(plan.price)}</span>
-        </div>
-        <div className={`text-xs ${highlighted ? 'text-navy-300' : 'text-navy-400'}`}>
-          {plan.validityLabel} · pagamento único
+        <div className={`mt-1 text-xs ${highlighted ? 'text-navy-300' : 'text-navy-400'}`}>
+          {plan.validityLabel}
         </div>
       </div>
 
       {plan.monthlyEquivalent && (
-        <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-wa-500/15 px-3 py-1.5 text-xs font-semibold text-wa-300">
-          <Star className="h-3.5 w-3.5" /> Equivale a {plan.monthlyEquivalent}
-        </div>
-      )}
-      {plan.savingsNote && (
-        <p className={`mt-2 text-xs font-semibold ${highlighted ? 'text-wa-200' : 'text-wa-700'}`}>
-          {plan.savingsNote}
+        <p className={`mt-3 text-xs font-semibold ${highlighted ? 'text-wa-200' : 'text-wa-700'}`}>
+          {plan.monthlyEquivalent}
         </p>
       )}
-      <p className={`mt-2 text-xs leading-relaxed ${highlighted ? 'text-navy-300' : 'text-navy-500'}`}>
-        {plan.note}
-      </p>
 
-      <ul className="mt-4 flex-1 space-y-2">
+      <ul className="mt-5 flex-1 space-y-2">
         {plan.features.map((f) => (
           <li key={f} className={`flex items-start gap-2.5 text-sm ${highlighted ? 'text-navy-100' : 'text-navy-700'}`}>
             <span
@@ -93,18 +77,18 @@ export function PlanCard({
           <WhatsAppButton
             size="md"
             className="w-full"
-            message={`Olá ${BUSINESS.name}! Quero a licença anual do ${productName} (R$ 297) com teste grátis de 2 dias.`}
+            message={`Olá ${BUSINESS.name}! Quero o plano anual do ${productName} com teste grátis de 2 dias.`}
           >
-            Contratar licença anual
+            Contratar plano anual
           </WhatsAppButton>
         ) : (
           <WhatsAppButton
             size="md"
             variant="ghost"
             className="w-full"
-            message={`Olá ${BUSINESS.name}! Quero a licença mensal do ${productName} (R$ 77) com teste grátis de 2 dias.`}
+            message={`Olá ${BUSINESS.name}! Quero o plano mensal do ${productName} com teste grátis de 2 dias.`}
           >
-            Contratar licença mensal
+            Contratar plano mensal
           </WhatsAppButton>
         )}
       </div>

@@ -7,6 +7,7 @@ import { Features } from '@/components/Features';
 import { ChatbotSection } from '@/components/ChatbotSection';
 import { HowItWorks } from '@/components/HowItWorks';
 import { TrialCTA } from '@/components/TrialCTA';
+import { Transparency } from '@/components/Transparency';
 import { FAQ } from '@/components/FAQ';
 import { Support } from '@/components/Support';
 import { Footer } from '@/components/Footer';
@@ -31,6 +32,7 @@ export default function App() {
         <ChatbotSection />
         <HowItWorks />
         <TrialCTA />
+        <Transparency />
         <FAQ />
         <Support />
       </main>

@@ -13,6 +13,7 @@ export const BUSINESS = {
 
 /* ------------------------------------------------------------------ */
 /* Product license plans (shared values, scoped per product at render) */
+/* Daily investment is the ONLY price shown in commercial cards.       */
 /* ------------------------------------------------------------------ */
 
 export type PlanId = 'mensal' | 'anual';
@@ -20,12 +21,9 @@ export type PlanId = 'mensal' | 'anual';
 export interface Plan {
   id: PlanId;
   name: string;
-  price: number;
   validityLabel: string;
   dailyInvestment: string;
   monthlyEquivalent?: string;
-  savingsNote?: string;
-  note: string;
   highlight: boolean;
   features: string[];
 }
@@ -33,11 +31,9 @@ export interface Plan {
 export const PLANS: Plan[] = [
   {
     id: 'mensal',
-    name: 'Licença mensal',
-    price: 77,
+    name: 'Plano mensal',
     validityLabel: '30 dias de utilização',
     dailyInvestment: 'aproximadamente R$ 2,57 por dia',
-    note: 'Valor total da licença: R$ 77,00 por 30 dias.',
     highlight: false,
     features: [
       'Uso do sistema por 30 dias',
@@ -49,19 +45,17 @@ export const PLANS: Plan[] = [
   },
   {
     id: 'anual',
-    name: 'Licença anual',
-    price: 297,
+    name: 'Plano anual',
     validityLabel: '365 dias de utilização',
     dailyInvestment: 'aproximadamente R$ 0,81 por dia',
-    monthlyEquivalent: 'R$ 24,75/mês',
-    note: 'Valor total da licença: R$ 297,00 por 365 dias.',
+    monthlyEquivalent: 'Equivale a menos de R$ 25 por mês',
     highlight: true,
     features: [
       'Uso do sistema por 365 dias',
-      'Equivalente a R$ 24,75 por mês',
+      'Melhor custo-benefício',
       'Pagamento único, sem renovação automática',
       '2 dias de teste grátis antes de pagar',
-      'Suporte direto por WhatsApp com a equipe PRIMEePAY',
+      'Suporte prioritário por WhatsApp com a equipe PRIMEePAY',
     ],
   },
 ];
@@ -131,31 +125,63 @@ export const PRODUCTS: Product[] = [
 
 export const FAQS: { q: string; a: string }[] = [
   {
-    q: 'WaSender 6.0 e WaSenderBrasil são a mesma coisa?',
-    a: 'Não. WaSender 6.0 e WaSenderBrasil são sistemas diferentes — o 6.0 tem interface moderna estilo WhatsApp Web com automação, e o WaSenderBrasil tem interface própria com ferramentas em cards e Kanban. A licença é específica do sistema escolhido na compra.',
+    q: 'O que é o WaSender 6.0?',
+    a: 'WaSender 6.0 é um sistema de automação para WhatsApp com interface moderna estilo WhatsApp Web, caixa de entrada em tempo real, abas de campanhas, chatbot e ferramentas de automação. É um produto para Windows, vendido separadamente.',
   },
   {
-    q: 'Os dois produtos Windows estão incluídos em uma licença?',
-    a: 'Não. WaSender 6.0 e WaSenderBrasil são vendidos separadamente, cada um com sua própria licença. Na contratação você escolhe qual sistema deseja utilizar, e a licença vale apenas para esse produto.',
+    q: 'O que é o WaSenderBrasil?',
+    a: 'WaSenderBrasil é um sistema de automação para WhatsApp com interface própria, ferramentas organizadas em cards, múltiplas conexões, campanhas e Kanban para gestão visual do atendimento. É um produto para Windows, vendido separadamente.',
   },
   {
-    q: 'Como funciona o teste grátis de 2 dias?',
-    a: 'Você solicita o teste pelo WhatsApp e a equipe PRIMEePAY libera manualmente 2 dias de uso da licença escolhida. Não pedimos cartão de crédito nem pagamento Pix para iniciar o teste.',
+    q: 'Qual é a diferença entre os dois sistemas?',
+    a: 'WaSender 6.0 tem interface moderna estilo WhatsApp Web com foco em automação e chatbot. WaSenderBrasil tem interface própria com ferramentas em cards e Kanban de atendimento. São softwares diferentes, com interfaces e conjuntos de ferramentas próprios. A licença é específica do produto escolhido.',
   },
   {
-    q: 'Qual a diferença entre a licença mensal e a anual?',
-    a: 'A licença mensal custa R$ 77,00 por 30 dias, aproximadamente R$ 2,57 por dia. A licença anual custa R$ 297,00 por 365 dias, aproximadamente R$ 0,81 por dia. Ambas se aplicam igualmente ao WaSender 6.0 e ao WaSenderBrasil. São períodos de validade fixa, sem cobrança recorrente ou renovação automática.',
+    q: 'Quais funcionalidades cada sistema oferece?',
+    a: 'WaSender 6.0 oferece caixa de entrada em tempo real, abas de Conversas/Campanhas/Chatbot/Ferramentas, automação de respostas e múltiplas conexões. WaSenderBrasil oferece ferramentas em cards, múltiplas conexões simultâneas, campanhas programadas e Kanban de atendimento. As funcionalidades não são misturadas entre os sistemas.',
   },
   {
-    q: 'A licença renova automaticamente?',
-    a: 'Não. As licenças têm prazo de validade fixo (30 ou 365 dias) e não há renovação ou cobrança automática. Ao expirar, você decide se quer renovar pelo WhatsApp.',
+    q: 'Os sistemas funcionam em Windows?',
+    a: 'Sim. WaSender 6.0 e WaSenderBrasil são sistemas para computadores com Windows. Não funcionam em iPhone, Mac ou Linux. Os aplicativos Android são produtos separados, vendidos sob consulta.',
   },
   {
-    q: 'E o aplicativo mobile, quanto custa?',
-    a: 'O aplicativo WaSender para Android é apresentado separadamente, com valor sob consulta. Consulte a equipe PRIMEePAY pelo WhatsApp para saber as condições atuais.',
+    q: 'Como funciona a instalação?',
+    a: 'Após a contratação, a equipe da PRIMEePAY envia o sistema e as instruções de instalação pelo WhatsApp. O processo é simples e acompanhado pelo nosso suporte. Não é necessário conhecimento técnico avançado.',
   },
   {
-    q: 'Como faço para comprar ou tirar dúvidas?',
-    a: 'Todo o atendimento, compra e suporte são feitos diretamente pela equipe PRIMEePAY no WhatsApp.',
+    q: 'Quanto custa contratar?',
+    a: 'O investimento é apresentado por dia. O plano mensal corresponde a aproximadamente R$ 2,57 por dia, com validade de 30 dias. O plano anual corresponde a aproximadamente R$ 0,81 por dia, com validade de 365 dias e melhor custo-benefício. Os valores totais são informados no momento da contratação pelo WhatsApp.',
+  },
+  {
+    q: 'Qual é a diferença entre o plano mensal e o anual?',
+    a: 'O plano mensal tem validade de 30 dias (aproximadamente R$ 2,57 por dia). O plano anual tem validade de 365 dias (aproximadamente R$ 0,81 por dia) e oferece o melhor custo-benefício. Ambos são pagamento único, sem cobrança recorrente ou renovação automática. Os mesmos planos se aplicam a WaSender 6.0 e WaSenderBrasil.',
+  },
+  {
+    q: 'Como funciona o suporte da PRIMEePAY?',
+    a: 'A PRIMEePAY realiza o atendimento comercial e o suporte diretamente pelo WhatsApp. Desde a contratação até a instalação e o uso, nossa equipe acompanha você. O suporte não é do fornecedor do software — é prestado pela nossa operação.',
+  },
+  {
+    q: 'Como faço para contratar?',
+    a: 'Todo o atendimento e a contratação são feitos pelo WhatsApp. Clique em qualquer botão de contato desta página para iniciar a conversa com nossa equipe. Informamos os valores totais, as condições e liberamos o teste grátis de 2 dias.',
+  },
+  {
+    q: 'Os disparos utilizam a API oficial da Meta?',
+    a: 'Não. Os disparos de mensagens dos sistemas WaSender 6.0 e WaSenderBrasil não são realizados pela API oficial da Meta. Os sistemas utilizam automação sobre o WhatsApp conectado ao computador, não a API oficial do WhatsApp Business.',
+  },
+  {
+    q: 'O sistema é homologado ou certificado pela Meta?',
+    a: 'Não. Os sistemas WaSender 6.0 e WaSenderBrasil não são produtos oficiais, homologados, certificados ou endossados pela Meta ou pelo WhatsApp. São ferramentas de automação de terceiros, comercializadas pela PRIMEePAY.',
+  },
+  {
+    q: 'Existe risco de bloqueio do WhatsApp?',
+    a: 'Sim. O uso abusivo, o envio de mensagens indesejadas ou o descumprimento das políticas do WhatsApp pode resultar em restrições temporárias ou banimento do número. A PRIMEePAY não garante imunidade contra bloqueios ou banimentos. O cliente é responsável pela forma como utiliza o sistema e pelas consequências decorrentes de práticas abusivas, por sua conta e risco.',
+  },
+  {
+    q: 'Os aplicativos Android estão incluídos?',
+    a: 'Não. Os aplicativos WaSender para Android são produtos separados, apresentados com valor sob consulta. Não estão incluídos na licença de WaSender 6.0 ou WaSenderBrasil. Consulte disponibilidade e condições pelo WhatsApp.',
+  },
+  {
+    q: 'Posso testar antes de contratar?',
+    a: 'Sim. Oferecemos 2 dias de teste grátis, sem cartão de crédito e sem pagamento Pix. Solicite o teste pelo WhatsApp e informe o produto que deseja avaliar. O teste é liberado antes de qualquer contratação.',
   },
 ];

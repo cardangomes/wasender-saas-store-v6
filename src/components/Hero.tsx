@@ -1,4 +1,4 @@
-import { Sparkles, ShieldCheck, Zap, TrendingUp } from 'lucide-react';
+import { Sparkles, ShieldCheck, Zap, Clock } from 'lucide-react';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
 import { HeroConversation } from '@/components/HeroConversation';
 import { BUSINESS } from '@/data/site';
@@ -6,7 +6,7 @@ import { BUSINESS } from '@/data/site';
 const stats = [
   { icon: Zap, label: 'Automação', value: '24/7' },
   { icon: ShieldCheck, label: 'Teste grátis', value: '2 dias' },
-  { icon: TrendingUp, label: 'A partir de', value: 'R$ 77' },
+  { icon: Clock, label: 'Sem cartão', value: 'ou Pix' },
 ];
 
 export function Hero() {
@@ -33,14 +33,14 @@ export function Hero() {
               className="mt-6 text-balance text-4xl font-extrabold leading-[1.1] text-white sm:text-5xl lg:text-6xl animate-fade-up"
               style={{ animationDelay: '0.08s' }}
             >
-              Seu WhatsApp <span className="text-wa-400">trabalhando</span> com você.
+              Transforme seu WhatsApp em uma <span className="text-wa-400">máquina de vendas.</span>
             </h1>
 
             <p
               className="mt-4 text-balance text-xl font-semibold text-white sm:text-2xl animate-fade-up"
               style={{ animationDelay: '0.12s' }}
             >
-              Seu atendimento nunca mais será o mesmo.
+              Mais clientes. Mais vendas. Mais resultados.
             </p>
 
             <p
@@ -96,7 +96,7 @@ export function Hero() {
             <div className="absolute -left-4 top-8 hidden rounded-2xl bg-white p-3 shadow-card xl:block animate-float">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-wa-500/15 text-wa-600">
-                  <TrendingUp className="h-5 w-5" />
+                  <Zap className="h-5 w-5" />
                 </div>
                 <div>
                   <div className="text-xs font-bold text-navy-900">+1.000 contatos</div>

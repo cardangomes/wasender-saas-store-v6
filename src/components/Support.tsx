@@ -41,7 +41,7 @@ export function Support() {
               <div className="space-y-3">
                 <div className="flex justify-end">
                   <div className="max-w-[80%] rounded-2xl rounded-br-md bg-wa-500 px-4 py-2.5 text-sm text-white shadow-glow">
-                    Olá! Quero o teste grátis da licença de 365 dias.
+                    Olá! Quero o teste grátis do plano anual.
                   </div>
                 </div>
                 <div className="flex justify-start">
@@ -51,7 +51,7 @@ export function Support() {
                 </div>
                 <div className="flex justify-end">
                   <div className="max-w-[80%] rounded-2xl rounded-br-md bg-wa-500 px-4 py-2.5 text-sm text-white shadow-glow">
-                    WaSender Windows, por favor.
+                    WaSender 6.0, por favor.
                   </div>
                 </div>
                 <div className="flex justify-start">
