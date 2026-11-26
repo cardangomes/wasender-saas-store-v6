@@ -367,8 +367,8 @@ export function MockupMassaAndroid() {
 
 export function ChatbotDemo() {
   const steps = [
-    { side: 'in', text: 'Oi, quero saber sobre as licenças' },
-    { side: 'out', text: 'Olá! Temos a licença de 30 dias (R$ 77) e a de 365 dias (R$ 297 = R$ 24,75/mês). Quer testar 2 dias grátis?' },
+    { side: 'in', text: 'Oi, quero saber sobre os planos' },
+    { side: 'out', text: 'Olá! Temos o plano mensal (30 dias) e o anual (365 dias, melhor custo-benefício). Quer testar 2 dias grátis?' },
     { side: 'in', text: 'Sim, quero o teste grátis!' },
     { side: 'out', text: 'Perfeito! Sem cartão e sem Pix. Vou liberar seu acesso agora mesmo.' },
   ];

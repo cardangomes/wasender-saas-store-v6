@@ -57,7 +57,7 @@ export function Hero() {
             >
               <WhatsAppButton
                 size="lg"
-                message={`Olá ${BUSINESS.name}! Quero começar o teste grátis de 2 dias do WaSender agora.`}
+                message={`Olá ${BUSINESS.name}! Quero começar o teste grátis de 2 dias do WaSender 6.0 agora.`}
               >
                 Testar agora — grátis por 2 dias
               </WhatsAppButton>

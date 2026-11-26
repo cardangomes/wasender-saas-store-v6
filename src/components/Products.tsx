@@ -134,9 +134,9 @@ function ProductVitrine({
               size="md"
               variant="ghost"
               className="w-full sm:w-auto"
-              message={`Olá ${BUSINESS.name}! Tenho interesse no produto ${product.name}. Pode me enviar mais informações?`}
+              message={`Olá ${BUSINESS.name}! Tenho interesse no produto ${product.name}. Pode me explicar as diferenças e os planos disponíveis?`}
             >
-              Quero saber mais sobre o {product.name}
+              Tirar dúvidas sobre o {product.name}
             </WhatsAppButton>
           </div>
         </div>

@@ -21,6 +21,7 @@ export type PlanId = 'mensal' | 'anual';
 export interface Plan {
   id: PlanId;
   name: string;
+  price: number;
   validityLabel: string;
   dailyInvestment: string;
   monthlyEquivalent?: string;
@@ -32,6 +33,7 @@ export const PLANS: Plan[] = [
   {
     id: 'mensal',
     name: 'Plano mensal',
+    price: 77,
     validityLabel: '30 dias de utilização',
     dailyInvestment: 'aproximadamente R$ 2,57 por dia',
     highlight: false,
@@ -46,9 +48,10 @@ export const PLANS: Plan[] = [
   {
     id: 'anual',
     name: 'Plano anual',
+    price: 297,
     validityLabel: '365 dias de utilização',
     dailyInvestment: 'aproximadamente R$ 0,81 por dia',
-    monthlyEquivalent: 'Equivale a menos de R$ 25 por mês',
+    monthlyEquivalent: 'Equivale a R$ 24,75 por mês',
     highlight: true,
     features: [
       'Uso do sistema por 365 dias',
@@ -150,11 +153,11 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Quanto custa contratar?',
-    a: 'O investimento é apresentado por dia. O plano mensal corresponde a aproximadamente R$ 2,57 por dia, com validade de 30 dias. O plano anual corresponde a aproximadamente R$ 0,81 por dia, com validade de 365 dias e melhor custo-benefício. Os valores totais são informados no momento da contratação pelo WhatsApp.',
+    a: 'O investimento é apresentado por dia. O plano mensal custa R$ 77,00 (aproximadamente R$ 2,57 por dia), com validade de 30 dias. O plano anual custa R$ 297,00 (aproximadamente R$ 0,81 por dia), com validade de 365 dias e melhor custo-benefício. Ambos são pagamento único, sem renovação automática.',
   },
   {
     q: 'Qual é a diferença entre o plano mensal e o anual?',
-    a: 'O plano mensal tem validade de 30 dias (aproximadamente R$ 2,57 por dia). O plano anual tem validade de 365 dias (aproximadamente R$ 0,81 por dia) e oferece o melhor custo-benefício. Ambos são pagamento único, sem cobrança recorrente ou renovação automática. Os mesmos planos se aplicam a WaSender 6.0 e WaSenderBrasil.',
+    a: 'O plano mensal custa R$ 77,00 por 30 dias (aproximadamente R$ 2,57 por dia). O plano anual custa R$ 297,00 por 365 dias (aproximadamente R$ 0,81 por dia, equivalente a R$ 24,75 por mês) e oferece o melhor custo-benefício. Ambos são pagamento único, sem cobrança recorrente ou renovação automática. Os mesmos planos se aplicam a WaSender 6.0 e WaSenderBrasil.',
   },
   {
     q: 'Como funciona o suporte da PRIMEePAY?',

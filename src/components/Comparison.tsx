@@ -56,34 +56,39 @@ export function Comparison() {
             </div>
           </div>
 
-          {/* Table side — horizontal scroll on small screens */}
-          <div className="min-w-0 overflow-x-auto">
-            <div className="w-full min-w-[440px] overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-navy-900/10">
-            <div className="grid grid-cols-[1.3fr_1fr_1fr] border-b border-navy-900/10 bg-navy-50/60 text-xs font-bold uppercase tracking-wider text-navy-500">
-              <div className="px-4 py-3">Recurso</div>
-              <div className="px-4 py-3 text-center text-wa-700">WaSender 6.0</div>
-              <div className="px-4 py-3 text-center text-navy-700">WaSenderBrasil</div>
-            </div>
-            {rows.map((r, i) => (
-              <div
-                key={r.label}
-                className={`grid grid-cols-[1.3fr_1fr_1fr] items-center text-sm ${
-                  i % 2 ? 'bg-navy-50/30' : 'bg-white'
-                }`}
-              >
-                <div className="px-4 py-3 font-medium text-navy-700">{r.label}</div>
-                <div className="px-4 py-3 text-center">
-                  <Cell value={r.a} />
+          {/* Table side — scrollable on small screens with scroll hint */}
+          <div className="min-w-0">
+            <div className="overflow-x-auto rounded-2xl bg-white shadow-soft ring-1 ring-navy-900/10 [-webkit-overflow-scrolling:touch]">
+              <div className="w-full min-w-[380px]">
+                <div className="grid grid-cols-[1.3fr_1fr_1fr] border-b border-navy-900/10 bg-navy-50/60 text-xs font-bold uppercase tracking-wider text-navy-500">
+                  <div className="px-4 py-3">Recurso</div>
+                  <div className="px-4 py-3 text-center text-wa-700">WaSender 6.0</div>
+                  <div className="px-4 py-3 text-center text-navy-700">WaSenderBrasil</div>
                 </div>
-                <div className="px-4 py-3 text-center">
-                  <Cell value={r.b} />
+                {rows.map((r, i) => (
+                  <div
+                    key={r.label}
+                    className={`grid grid-cols-[1.3fr_1fr_1fr] items-center text-sm ${
+                      i % 2 ? 'bg-navy-50/30' : 'bg-white'
+                    }`}
+                  >
+                    <div className="px-4 py-3 font-medium text-navy-700">{r.label}</div>
+                    <div className="px-4 py-3 text-center">
+                      <Cell value={r.a} />
+                    </div>
+                    <div className="px-4 py-3 text-center">
+                      <Cell value={r.b} />
+                    </div>
+                  </div>
+                ))}
+                <div className="border-t border-navy-900/10 bg-navy-50/40 p-4 text-center text-xs text-navy-500">
+                  Cada licença é específica do produto escolhido na compra. Os mesmos planos se aplicam a WaSender 6.0 e WaSenderBrasil.
                 </div>
               </div>
-            ))}
-            <div className="border-t border-navy-900/10 bg-navy-50/40 p-4 text-center text-xs text-navy-500">
-              Cada licença é específica do produto escolhido na compra. Os mesmos planos se aplicam a WaSender 6.0 e WaSenderBrasil.
             </div>
-            </div>
+            <p className="mt-2 text-center text-[11px] text-navy-400 lg:hidden">
+              Arraste para o lado para ver toda a tabela →
+            </p>
           </div>
         </div>
       </div>
