@@ -20,7 +20,7 @@ export function Hero() {
         <div className="absolute inset-0 bg-gradient-to-b from-navy-950/40 via-navy-950/70 to-navy-950" />
       </div>
 
-      <div className="container-x relative pb-20 pt-28 sm:pt-36 lg:pb-28 lg:pt-44">
+      <div className="container-x relative pb-20 pt-32 sm:pt-40 lg:pb-28 lg:pt-48">
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
           {/* Copy */}
           <div className="text-center lg:text-left">

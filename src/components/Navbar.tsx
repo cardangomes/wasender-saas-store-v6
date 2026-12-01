@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Menu, X, ChevronDown } from 'lucide-react';
+import { Menu, X, ChevronDown, MessageCircle, Mail } from 'lucide-react';
 import { WaLogo } from '@/components/ui';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
 import { waLink } from '@/lib/utils';
-import { BUSINESS } from '@/data/site';
+import { BUSINESS, WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from '@/data/site';
 
 const links = [
   { href: '#produtos', label: 'Produtos' },
@@ -31,6 +31,29 @@ export function Navbar() {
         scrolled ? 'bg-white/90 shadow-soft backdrop-blur-md' : 'bg-transparent'
       }`}
     >
+      {/* Contact bar */}
+      <div className="bg-navy-950 text-white">
+        <div className="container-x flex h-9 items-center justify-center gap-4 text-xs sm:justify-end sm:gap-6">
+          <a
+            href={`https://wa.me/${WHATSAPP_NUMBER}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-medium text-wa-300 transition-colors hover:text-wa-200"
+          >
+            <MessageCircle className="h-3.5 w-3.5" />
+            {WHATSAPP_DISPLAY}
+          </a>
+          <span className="hidden h-3 w-px bg-white/20 sm:block" />
+          <a
+            href={`mailto:${BUSINESS.email}`}
+            className="hidden items-center gap-1.5 font-medium text-navy-100 transition-colors hover:text-white sm:inline-flex"
+          >
+            <Mail className="h-3.5 w-3.5" />
+            {BUSINESS.email}
+          </a>
+        </div>
+      </div>
+
       <nav className="container-x flex h-16 items-center justify-between sm:h-20">
         <a href="#topo" className="flex items-center gap-2.5">
           <WaLogo className="h-9 w-9 sm:h-10 sm:w-10" />
