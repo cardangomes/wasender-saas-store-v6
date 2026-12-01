@@ -11,6 +11,7 @@ import {
   MockupResponderAndroid,
   MockupMassaAndroid,
 } from '@/components/Mockups';
+import { OriginalShot } from '@/components/OriginalShot';
 
 const PRODUCT_MOCKUPS: Record<string, React.ReactNode> = {
   'wasender-6': <MockupWindowsModern />,
@@ -76,6 +77,28 @@ function ProductVitrine({
             </div>
           </div>
           {mockup}
+          {product.id === 'wasender-6' && (
+            <div className="mt-4">
+              <OriginalShot
+                src="/telas/wasender6/tela-1.png"
+                alt="Tela original do WaSender 6.0: caixa de entrada estilo WhatsApp Web, campanhas, chatbot e ferramentas"
+                width={1600}
+                height={858}
+                caption="Tela original do WaSender 6.0 — caixa de entrada, campanhas, chatbot e ferramentas (Windows)"
+              />
+            </div>
+          )}
+          {product.id === 'wasenderbrasil' && (
+            <div className="mt-4">
+              <OriginalShot
+                src="/telas/wasenderbrasil/tela-1.webp"
+                alt="Tela original do WaSenderBrasil: ferramentas em cartões, separadas por seção"
+                width={1600}
+                height={900}
+                caption="Tela original do WaSenderBrasil — ferramentas em cartões (Windows)"
+              />
+            </div>
+          )}
         </div>
 
         {/* Commercial content */}
@@ -196,11 +219,23 @@ export function MobileAppSection() {
 
           <div className="grid min-w-0 grid-cols-2 gap-4 sm:gap-6">
             <div className="flex flex-col items-center">
-              <MockupResponderAndroid />
+              <OriginalShot
+                src="/telas/responder/tela-1.webp"
+                alt="Tela original do WaSender Responder: robô de resposta automática ligado"
+                width={480}
+                height={800}
+                caption="Tela original — Responder"
+              />
               <p className="mt-3 text-center text-xs font-medium text-navy-500">Respostas automáticas</p>
             </div>
             <div className="flex flex-col items-center">
-              <MockupMassaAndroid />
+              <OriginalShot
+                src="/telas/massa/tela-1.webp"
+                alt="Tela original do WaSender em Massa: campanhas de disparo no Android"
+                width={480}
+                height={800}
+                caption="Tela original — Em Massa"
+              />
               <p className="mt-3 text-center text-xs font-medium text-navy-500">Campanhas em massa</p>
             </div>
           </div>
