@@ -1,7 +1,6 @@
-/**
- * Single original supplier screenshot display.
- * Preserves native aspect ratio; lightbox-free for economy.
- */
+
+import React from 'react';
+
 export function OriginalShot({
   src,
   alt,
@@ -26,7 +25,7 @@ export function OriginalShot({
         height={height}
         loading="lazy"
         decoding="async"
-        className={`w-full ${framed ? '' : 'object-cover'}`}
+        className={`block h-auto w-full ${framed ? 'object-contain' : 'object-contain'}`}
       />
       <figcaption className="bg-navy-50/60 px-3.5 py-2 text-center text-[11px] font-semibold text-navy-600">
         {caption}
