@@ -3,21 +3,13 @@ import { SectionHeader, Badge } from '@/components/ui';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
 import { useReveal } from '@/hooks/useReveal';
 import { waLink } from '@/lib/utils';
-import { PRODUCTS, BUSINESS, PLANS, type Product } from '@/data/site';
+import { PRODUCTS, BUSINESS, type Product } from '@/data/site';
 import { PlanCard } from '@/components/PlanCard';
 import {
-  MockupWindowsModern,
-  MockupWindowsClassic,
   MockupResponderAndroid,
   MockupMassaAndroid,
 } from '@/components/Mockups';
 import { OriginalShot } from '@/components/OriginalShot';
-
-const PRODUCT_MOCKUPS: Record<string, React.ReactNode> = {
-  'wasender-6': <MockupWindowsModern />,
-  wasenderbrasil: <MockupWindowsClassic />,
-};
-
 export function Products() {
   return (
     <section id="produtos" className="bg-white py-20 lg:py-28">
@@ -29,8 +21,8 @@ export function Products() {
         />
 
         <div className="mt-16 space-y-20 lg:space-y-28">
-          {PRODUCTS.map((product, i) => (
-            <ProductVitrine key={product.id} product={product} index={i} mockup={PRODUCT_MOCKUPS[product.id]} />
+          {PRODUCTS.map((product) => (
+            <ProductVitrine key={product.id} product={product} index={PRODUCTS.findIndex((p) => p.id === product.id)} />
           ))}
         </div>
       </div>
@@ -41,11 +33,9 @@ export function Products() {
 function ProductVitrine({
   product,
   index,
-  mockup,
 }: {
   product: Product;
   index: number;
-  mockup: React.ReactNode;
 }) {
   const { ref, visible } = useReveal();
   const isWa = product.accent === 'wa';
@@ -76,29 +66,13 @@ function ProductVitrine({
               </span>
             </div>
           </div>
-          {mockup}
-          {product.id === 'wasender-6' && (
-            <div className="mt-4">
-              <OriginalShot
-                src="/telas/wasender6/tela-1.png"
-                alt="Tela original do WaSender 6.0: caixa de entrada estilo WhatsApp Web, campanhas, chatbot e ferramentas"
-                width={1600}
-                height={858}
-                caption="Tela original do WaSender 6.0 — caixa de entrada, campanhas, chatbot e ferramentas (Windows)"
-              />
-            </div>
-          )}
-          {product.id === 'wasenderbrasil' && (
-            <div className="mt-4">
-              <OriginalShot
-                src="/telas/wasenderbrasil/tela-1.webp"
-                alt="Tela original do WaSenderBrasil: ferramentas em cartões, separadas por seção"
-                width={1600}
-                height={900}
-                caption="Tela original do WaSenderBrasil — ferramentas em cartões (Windows)"
-              />
-            </div>
-          )}
+          <OriginalShot
+            src={product.shot}
+            alt={product.shotAlt}
+            width={product.shotWidth}
+            height={product.shotHeight}
+            caption={product.shotCaption}
+          />
         </div>
 
         {/* Commercial content */}
@@ -140,7 +114,7 @@ function ProductVitrine({
               Planos para {product.name}
             </h4>
             <div className="mt-3 grid gap-4 sm:grid-cols-2">
-              {PLANS.map((plan, pi) => (
+              {product.plans.map((plan, pi) => (
                 <PlanCard key={plan.id} plan={plan} productName={product.name} accent={product.accent} index={pi} />
               ))}
             </div>

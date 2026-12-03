@@ -77,31 +77,15 @@ export interface Product {
   benefits: string[];
   features: string[];
   accent: 'wa' | 'navy';
+  shot: string;
+  shotWidth: number;
+  shotHeight: number;
+  shotCaption: string;
+  shotAlt: string;
+  plans: Plan[];
 }
 
 export const PRODUCTS: Product[] = [
-  {
-    id: 'wasender-6',
-    name: 'WaSender 6.0',
-    platform: 'Windows',
-    tagline: 'Interface moderna e automação avançada',
-    description:
-      'Sistema com interface moderna estilo WhatsApp Web, caixa de entrada em tempo real, abas de campanhas, chatbot e ferramentas de automação — tudo em um painel renovado.',
-    badge: 'Versão 6.0',
-    benefits: [
-      'Atendimento em tempo real com caixa de entrada estilo WhatsApp Web',
-      'Automação de respostas e fluxos de chatbot integrados',
-      'Abas de Conversas, Campanhas, Chatbot e Ferramentas no mesmo painel',
-    ],
-    features: [
-      'Caixa de entrada estilo WhatsApp Web com conversas em tempo real',
-      'Abas de Campanhas, Chatbot e Ferramentas',
-      'Automação de respostas e fluxos de chatbot',
-      'Múltiplas conexões no mesmo painel',
-      'Gestão de contatos e etiquetas',
-    ],
-    accent: 'wa',
-  },
   {
     id: 'wasenderbrasil',
     name: 'WaSenderBrasil',
@@ -123,6 +107,52 @@ export const PRODUCTS: Product[] = [
       'Gestão visual de leads e clientes',
     ],
     accent: 'navy',
+    shot: '/telas/wasenderbrasil/tela-1.webp',
+    shotWidth: 1600,
+    shotHeight: 900,
+    shotCaption: 'Tela original do WaSenderBrasil — ferramentas em cartões (Windows)',
+    shotAlt: 'Tela original do WaSenderBrasil: ferramentas em cartões, separadas por seção',
+    plans: [
+      {
+        ...PLANS[0],
+        price: 57,
+        dailyInvestment: 'aproximadamente R$ 1,90 por dia',
+      },
+      {
+        ...PLANS[1],
+        price: 247,
+        dailyInvestment: 'aproximadamente R$ 0,68 por dia',
+        monthlyEquivalent: 'Equivale a R$ 20,58 por mês',
+      },
+    ],
+  },
+  {
+    id: 'wasender-6',
+    name: 'WaSender 6.0',
+    platform: 'Windows',
+    tagline: 'Interface moderna e automação avançada',
+    description:
+      'Sistema com interface moderna estilo WhatsApp Web, caixa de entrada em tempo real, abas de campanhas, chatbot e ferramentas de automação — tudo em um painel renovado.',
+    badge: 'Versão 6.0',
+    benefits: [
+      'Atendimento em tempo real com caixa de entrada estilo WhatsApp Web',
+      'Automação de respostas e fluxos de chatbot integrados',
+      'Abas de Conversas, Campanhas, Chatbot e Ferramentas no mesmo painel',
+    ],
+    features: [
+      'Caixa de entrada estilo WhatsApp Web com conversas em tempo real',
+      'Abas de Campanhas, Chatbot e Ferramentas',
+      'Automação de respostas e fluxos de chatbot',
+      'Múltiplas conexões no mesmo painel',
+      'Gestão de contatos e etiquetas',
+    ],
+    accent: 'wa',
+    shot: '/telas/wasender6/tela-1.png',
+    shotWidth: 1600,
+    shotHeight: 858,
+    shotCaption: 'Tela original do WaSender 6.0 — caixa de entrada, campanhas, chatbot e ferramentas (Windows)',
+    shotAlt: 'Tela original do WaSender 6.0: caixa de entrada estilo WhatsApp Web, campanhas, chatbot e ferramentas',
+    plans: PLANS,
   },
 ];
 
@@ -153,11 +183,11 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Quanto custa contratar?',
-    a: 'O investimento é apresentado por dia. O plano mensal custa R$ 77,00 (aproximadamente R$ 2,57 por dia), com validade de 30 dias. O plano anual custa R$ 297,00 (aproximadamente R$ 0,81 por dia), com validade de 365 dias e melhor custo-benefício. Ambos são pagamento único, sem renovação automática.',
+    a: 'Os valores variam por sistema. O WaSenderBrasil tem plano mensal de R$ 57,00 (aproximadamente R$ 1,90 por dia) e anual de R$ 247,00 (aproximadamente R$ 0,68 por dia). O WaSender 6.0 tem plano mensal de R$ 77,00 (aproximadamente R$ 2,57 por dia) e anual de R$ 297,00 (aproximadamente R$ 0,81 por dia). Ambos são pagamento único, sem renovação automática.',
   },
   {
     q: 'Qual é a diferença entre o plano mensal e o anual?',
-    a: 'O plano mensal custa R$ 77,00 por 30 dias (aproximadamente R$ 2,57 por dia). O plano anual custa R$ 297,00 por 365 dias (aproximadamente R$ 0,81 por dia, equivalente a R$ 24,75 por mês) e oferece o melhor custo-benefício. Ambos são pagamento único, sem cobrança recorrente ou renovação automática. Os mesmos planos se aplicam a WaSender 6.0 e WaSenderBrasil.',
+    a: 'Os planos se aplicam por sistema. No WaSenderBrasil: mensal R$ 57,00 por 30 dias; anual R$ 247,00 por 365 dias (melhor custo-benefício). No WaSender 6.0: mensal R$ 77,00 por 30 dias; anual R$ 297,00 por 365 dias (melhor custo-benefício). Todos são pagamento único, sem cobrança recorrente ou renovação automática.',
   },
   {
     q: 'Como funciona o suporte da PRIMEePAY?',
